@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizfrage 5</title>
+    <style>
+        body { background: linear-gradient(135deg, #ffe6f0 0%, #cce6ff 100%); font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; }
+        .container { max-width: 500px; margin: 60px auto; background: #fff; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 40px 30px; text-align: center; }
+        .countdown { font-size: 2.5em; color: #6ec6ff; margin-bottom: 20px; }
+        .frage { display: none; animation: fadeIn 1s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .bild { width: 80%; max-width: 350px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.10); margin-bottom: 25px; }
+        .antwort-btn { background: linear-gradient(90deg, #ff69b4 0%, #6ec6ff 100%); color: #fff; border: none; border-radius: 30px; padding: 12px 30px; font-size: 1em; cursor: pointer; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: background 0.3s; width: 90%; max-width: 350px; min-width: 200px; display: block; margin-left: auto; margin-right: auto; }
+        .antwort-btn:hover { background: linear-gradient(90deg, #6ec6ff 0%, #ff69b4 100%); }
+    </style>
+</head>
+<body>
+    <img src="assets/IMG_0769.jpg" alt="Logo" style="position: absolute; top: 20px; right: 30px; width: 60px; height: 60px; object-fit: contain; z-index: 10;" />
+    <div class="container">
+        <div id="countdown" class="countdown">3</div>
+        <div id="frage" class="frage">
+            <img src="assets/Sababurg 2015.JPG" alt="Sababurg 2015" class="bild" />
+            <h2>Welches Ausflugsziel ist auf diesem Bild?</h2>
+            <p>Erkennst du den Ort?</p>
+            <div id="score" style="font-size:1.1em;color:#4caf50;margin-bottom:15px;">Richtige Antworten: <span id="scoreCount">0</span></div>
+            <button class="antwort-btn" onclick="checkAnswer(0)">Sababurg</button><br>
+            <button class="antwort-btn" onclick="checkAnswer(1)">Bayrisch Zell</button><br>
+            <button class="antwort-btn" onclick="checkAnswer(2)">Horumer Siel</button><br>
+            <button class="antwort-btn" onclick="checkAnswer(3)">Europapark</button>
+        </div>
+    </div>
+    <script>
+        let countdown = 3;
+        const countdownEl = document.getElementById('countdown');
+        const frageEl = document.getElementById('frage');
+        const scoreCountEl = document.getElementById('scoreCount');
+        const richtigeAntwort = 0;
+        let score = Number(localStorage.getItem('quizScore')) || 0;
+        scoreCountEl.textContent = score;
+        const timer = setInterval(() => {
+            countdown--;
+            if (countdown > 0) {
+                countdownEl.textContent = countdown;
+            } else {
+                clearInterval(timer);
+                countdownEl.style.display = 'none';
+                frageEl.style.display = 'block';
+            }
+        }, 1000);
+        function checkAnswer(index) {
+            if (index === richtigeAntwort) {
+                score++;
+                localStorage.setItem('quizScore', score);
+                scoreCountEl.textContent = score;
+                window.location.href = 'quizfrage6.html';
+            } else {
+                alert('Leider falsch!');
+            }
+        }
+    </script>
+</body>
+</html>

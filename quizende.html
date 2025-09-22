@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz beendet</title>
+    <style>
+        body { background: linear-gradient(135deg, #ffe6f0 0%, #cce6ff 100%); font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; }
+        .container { max-width: 500px; margin: 60px auto; background: #fff; border-radius: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 40px 30px; text-align: center; }
+        h1 { color: #ff69b4; margin-bottom: 10px; }
+        .score { font-size: 2em; color: #4caf50; margin: 30px 0; }
+        .deco { font-size: 2.5em; margin-bottom: 20px; }
+        .restart-btn { background: linear-gradient(90deg, #ff69b4 0%, #6ec6ff 100%); color: #fff; border: none; border-radius: 30px; padding: 15px 40px; font-size: 1.1em; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: background 0.3s; }
+        .restart-btn:hover { background: linear-gradient(90deg, #6ec6ff 0%, #ff69b4 100%); }
+    </style>
+</head>
+<body>
+    <img src="assets/IMG_0769.jpg" alt="Logo" style="position: absolute; top: 20px; right: 30px; width: 60px; height: 60px; object-fit: contain; z-index: 10;" />
+    <div class="container">
+        <div class="deco">🎉🌸💖</div>
+        <h1>Herzlichen Glückwunsch!</h1>
+        <div class="score">Du hast <span id="scoreCount">0</span> von 11 Fragen richtig beantwortet!</div>
+        <p>Danke fürs Mitmachen, liebe Mama!<br>Du bist einfach die Beste! 💐</p>
+        <button class="restart-btn" onclick="restartQuiz()">Quiz neu starten</button>
+    </div>
+    <script>
+        document.getElementById('scoreCount').textContent = localStorage.getItem('quizScore') || 0;
+        function restartQuiz() {
+            localStorage.setItem('quizScore', 0);
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

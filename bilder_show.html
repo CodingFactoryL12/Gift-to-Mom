@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilder-Show</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f0 0%, #cce6ff 100%);
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .show-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .bild {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+        }
+        .weiter-btn {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #ff69b4 0%, #6ec6ff 100%);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: background 0.3s;
+            z-index: 1000;
+            display: none;
+        }
+        .weiter-btn:hover {
+            background: linear-gradient(90deg, #6ec6ff 0%, #ff69b4 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="show-container" id="showContainer"></div>
+    <button class="weiter-btn" id="weiterBtn" onclick="window.location.href='quizende.html'">Weiter zum Ergebnis</button>
+    <script>
+        // Bilder aus assets
+        const bilder = [
+            '2010 Embrio Leon.jpg',
+            '2011 Bayrisch Zell.JPG',
+            '2014 Saberburg.JPG',
+            '2017 Horumer Siel.JPG',
+            '2019 Bau Teich.JPG',
+            '2023 Tischtennisplatte.jpg',
+            'Hausbau April 2012.JPG',
+            'Hochzeitstag 23.4.2010.JPG',
+            'IMG_0769.jpg',
+            'Leon 9.11 Uhr 2011.JPG',
+            'Sababurg 2015.JPG',
+            'rupolding Juni 2019.JPG'
+        ];
+        const showContainer = document.getElementById('showContainer');
+        const weiterBtn = document.getElementById('weiterBtn');
+        let step = 0;
+        let maxSteps = 12; // Animation-Schritte, kann erhöht werden
+        let totalImages = 1;
+        function showImages() {
+            showContainer.innerHTML = '';
+            let usedImages = [];
+            for (let i = 0; i < totalImages; i++) {
+                // Bilder mehrfach nutzen, falls mehr benötigt
+                let imgSrc = 'assets/' + bilder[i % bilder.length];
+                let size = 400 / (1 + i * 0.25); // Bilder werden kleiner
+                let offset = (i - totalImages/2) * (30 + i*2); // Abstand
+                let img = document.createElement('img');
+                img.src = imgSrc;
+                img.className = 'bild';
+                img.style.width = size + 'px';
+                img.style.height = 'auto';
+                img.style.zIndex = 100 - i;
+                img.style.left = `calc(50% + ${offset}px)`;
+                img.style.top = `calc(50% + ${offset/2}px)`;
+                showContainer.appendChild(img);
+                usedImages.push(imgSrc);
+            }
+        }
+        function nextStep() {
+            if (step < maxSteps) {
+                totalImages = Math.min(1 + step * 2, 50); // Bis zu 50 Bilder
+                showImages();
+                step++;
+                setTimeout(nextStep, 600);
+            } else {
+                // Am Ende viele kleine Bilder
+                showContainer.innerHTML = '';
+                let grid = document.createElement('div');
+                grid.style.position = 'absolute';
+                grid.style.top = '0';
+                grid.style.left = '0';
+                grid.style.width = '100vw';
+                grid.style.height = '100vh';
+                grid.style.display = 'flex';
+                grid.style.flexWrap = 'wrap';
+                grid.style.alignItems = 'center';
+                grid.style.justifyContent = 'center';
+                let total = 200;
+                for (let i = 0; i < total; i++) {
+                    let imgSrc = 'assets/' + bilder[i % bilder.length];
+                    let img = document.createElement('img');
+                    img.src = imgSrc;
+                    img.className = 'bild';
+                    img.style.width = '40px';
+                    img.style.height = '40px';
+                    img.style.margin = '2px';
+                    img.style.position = 'static';
+                    img.style.boxShadow = 'none';
+                    grid.appendChild(img);
+                }
+                showContainer.appendChild(grid);
+                weiterBtn.style.display = 'block';
+            }
+        }
+        nextStep();
+    </script>
+</body>
+</html>
